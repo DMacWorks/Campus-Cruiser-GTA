@@ -57,3 +57,17 @@ h2{font:800 18px/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:.16em;col
 .back{color:#69eaf2;font:800 12px 'Manrope',sans-serif;letter-spacing:.12em}
 @media(min-width:700px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.opt{min-height:215px}.eyebrow{margin-top:50px}}
 @media(max-width:699px){.eyebrow{margin-top:34px}.opt{min-height:110px}.opt b{font-size:21px}}
+
+
+/* Selected logo: modern GTA VI geometric skyline emblem */
+.brand{gap:12px}
+.logo{width:48px;height:48px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid rgba(104,235,255,.55);border-radius:13px;background:linear-gradient(145deg,rgba(10,32,63,.98),rgba(22,15,48,.98));box-shadow:0 0 0 1px rgba(255,79,163,.22),0 0 22px rgba(75,210,255,.2),inset 0 0 18px rgba(71,196,255,.12)}
+.logo:before{content:"";position:absolute;inset:3px;border:1px solid rgba(255,79,163,.42);border-radius:9px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.cc-emblem{position:relative;width:39px;height:39px;overflow:visible}
+.cc-frame{fill:rgba(61,205,245,.07);stroke:url(#ccNeon);stroke-width:2.8;stroke-linejoin:round}
+.cc-skyline{fill:none;stroke:#e8faff;stroke-width:2.2;stroke-linecap:square;stroke-linejoin:round}
+.cc-roof{fill:none;stroke:#ff65b3;stroke-width:1.8;stroke-linecap:round}
+.cc-road{fill:none;stroke:#62e9f4;stroke-width:2.2;stroke-linecap:round}
+.cc-dot{fill:#ff65b3;filter:drop-shadow(0 0 3px #ff65b3)}
+.brand-name{font-family:'Barlow Condensed',Impact,sans-serif;font-size:21px;font-weight:900;letter-spacing:.14em;text-shadow:0 0 16px rgba(255,79,163,.16)}
+@media(max-width:420px){.logo{width:43px;height:43px}.cc-emblem{width:35px;height:35px}.brand-name{font-size:18px}.brand{gap:9px}.brand-edition{font-size:8px;padding-left:8px}}
