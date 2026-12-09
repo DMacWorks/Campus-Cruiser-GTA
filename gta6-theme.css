@@ -1,0 +1,59 @@
+/* Campus Cruiser — GTA VI / Vice City inspired visual direction. Functionality stays in the original JS. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+ --cc-bg:#080b18;--cc-surface:#11162a;--cc-surface2:#1a2038;
+ --cc-border:rgba(183,194,255,.19);--cc-text:#f8f6ff;--cc-muted:#a5a9c2;
+ --cc-accent:#ff3d9a;--cc-accent-ink:#160817;--cc-link:#57e7f2;
+ --cc-ok:#5cf0c2;--cc-err:#ff687d;--cc-glow:0 0 30px rgba(255,61,154,.2);
+}
+body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:
+ radial-gradient(ellipse at 10% 5%,rgba(255,61,154,.22),transparent 30rem),
+ radial-gradient(ellipse at 88% 16%,rgba(56,207,239,.17),transparent 32rem),
+ linear-gradient(145deg,#090b1a 0%,#11142b 48%,#080b18 100%);}
+body:before{opacity:.12;background-size:56px 56px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.app{width:min(100% - 34px,900px);padding-top:calc(26px + env(safe-area-inset-top))}
+.brand{font-family:'Barlow Condensed',Impact,sans-serif;font-size:21px;font-weight:900;letter-spacing:.14em;gap:13px}
+.brand-edition{font:800 9px/1 'Manrope',sans-serif;letter-spacing:.18em;color:var(--cc-link);border-left:1px solid rgba(87,231,242,.5);padding-left:12px;margin-left:2px}
+.logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#ff3d9a 0%,#a83cf4 52%,#39d8ed 100%);box-shadow:0 0 28px rgba(255,61,154,.28),inset 0 0 0 1px rgba(255,255,255,.3)}
+.eyebrow{margin-top:42px;color:#65e8f1;font:800 10px/1.3 'Manrope',sans-serif;letter-spacing:.24em;text-transform:uppercase}
+h1,#panel h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(54px,9vw,82px);line-height:.83;letter-spacing:-.025em;font-weight:900;margin:12px 0 0;text-transform:uppercase;text-shadow:0 7px 34px rgba(255,61,154,.19)}
+h1 span{color:#ff63ae;text-shadow:0 0 28px rgba(255,61,154,.24)}
+.sub{max-width:620px;margin:17px 0 0;color:#c0c3d7;font-size:14px;line-height:1.65}
+.msg{border-radius:8px;background:rgba(17,22,42,.92);border-left:3px solid var(--cc-link);backdrop-filter:blur(16px)}
+.cards{gap:14px;margin-top:30px}
+.opt{min-height:130px;padding:20px;border-radius:9px;background:linear-gradient(115deg,rgba(24,30,57,.97),rgba(12,17,36,.97));border:1px solid rgba(181,192,255,.18);box-shadow:0 16px 35px rgba(0,0,0,.24);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.opt:before{width:3px;background:linear-gradient(180deg,#ff3d9a,#a849f5,#57e7f2)}
+.opt:after{width:180px;height:180px;right:-90px;top:-105px;background:rgba(87,231,242,.08)}
+.opt:hover,.opt:focus-visible{transform:translateY(-3px);border-color:rgba(87,231,242,.7);box-shadow:0 18px 38px rgba(0,0,0,.32),0 0 26px rgba(87,231,242,.1)}
+.ico{width:58px;height:58px;border-radius:12px;background:rgba(87,231,242,.12);color:#65eaf3;outline:1px solid rgba(87,231,242,.17)}
+.ico.g{background:rgba(255,61,154,.13);color:#ff68b1;outline-color:rgba(255,61,154,.2)}
+.ico svg{stroke:currentColor!important}
+.opt b{font:800 23px/1.05 'Barlow Condensed',Impact,sans-serif;letter-spacing:.045em}
+.opt small{font-size:12px;color:#afb5d0;line-height:1.5}
+.badge{margin-top:8px;padding:5px 8px;border-radius:3px;background:rgba(87,231,242,.1);border-color:rgba(87,231,242,.25);color:#7cebf3;font-size:9px;letter-spacing:.12em}
+.badge.g{background:rgba(255,61,154,.1);border-color:rgba(255,61,154,.26);color:#ff80bb}
+.opt>span:last-child{color:#ff6eae;font-size:32px}
+h2{font:800 18px/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:.16em;color:#f8f6ff;margin:38px 0 13px}
+.list{border-radius:9px;background:rgba(15,20,40,.88);border-color:rgba(183,194,255,.18)}
+.stop{padding:15px 17px;border-color:rgba(183,194,255,.12)}
+.num{border-radius:7px;background:linear-gradient(145deg,#ff3d9a,#9b49ed);color:white;font-family:'Barlow Condensed',sans-serif;font-size:17px}
+.nm{font-size:14px}.ad,.dev{color:#a5a9c2}
+.tag{border-radius:3px;background:rgba(87,231,242,.1);color:#73eaf2;font-size:9px;letter-spacing:.1em}
+.tag.g{background:rgba(255,61,154,.12);color:#ff80bb}
+.ic,.tools button{border-radius:7px;background:#1a2038}
+.tools button{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.bar{background:rgba(7,10,24,.94);border-top:1px solid rgba(87,231,242,.27);box-shadow:0 -14px 40px rgba(0,0,0,.4)}
+.startline{font-size:10px;letter-spacing:.14em}.startline b{font-weight:800}.startline button{color:#ff70b4;font-size:10px;letter-spacing:.13em}
+.maps button{min-height:54px;border-radius:7px;font:800 12px 'Manrope',sans-serif;letter-spacing:.1em}
+.m-a{background:linear-gradient(100deg,#ff3d9a,#b84bea);color:#fff;box-shadow:0 5px 24px rgba(255,61,154,.24)}
+.m-g{border:1px solid rgba(87,231,242,.65);background:rgba(87,231,242,.08);color:#78edf4}
+.panel{border-radius:9px;background:rgba(17,22,42,.94);border-color:var(--cc-border)}
+.panel select,.startedit select,.cc-input{border-radius:7px;background:#1a2038}
+.cc-label{font-size:10px;letter-spacing:.14em;color:#aeb5d2}
+.cc-btn{border-radius:7px;background:#1a2038;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.cc-primary{background:linear-gradient(100deg,#ff3d9a,#b84bea);color:#fff;border:0}
+.cc-note,.cc-login,.cc-dev{border-radius:8px;background:#151b34}
+.cc-link{color:#6deaf2}
+.back{color:#69eaf2;font:800 12px 'Manrope',sans-serif;letter-spacing:.12em}
+@media(min-width:700px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.opt{min-height:215px}.eyebrow{margin-top:50px}}
+@media(max-width:699px){.eyebrow{margin-top:34px}.opt{min-height:110px}.opt b{font-size:21px}}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080b16">
-  <title>Campus Cruiser · City Operations</title>
+  <title>Campus Cruiser · Vice City Operations</title>
   <link rel="stylesheet" href="flows-gta-style.css">
   <style>
 
@@ -124,6 +124,7 @@ h2{margin:30px 0 11px;font-size:14px;font-weight:900;letter-spacing:.13em;text-t
 }
 
   </style>
+  <link rel="stylesheet" href="gta6-theme.css">
   <script src="config.js"></script>
   <script defer src="core.js?v=20261209"></script>
   <script defer src="flows.js?v=20261209"></script>
@@ -131,18 +132,19 @@ h2{margin:30px 0 11px;font-size:14px;font-weight:900;letter-spacing:.13em;text-t
 </head>
 <body>
 <div class="app">
-  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V7h11v9"/><path d="M14 10h4l3 3v3h-2"/><path d="M5 16H3M15 16H9"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>Campus Cruiser</div>
+  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V7h11v9"/><path d="M14 10h4l3 3v3h-2"/><path d="M5 16H3M15 16H9"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>CAMPUS CRUISER <span class="brand-edition">FIELD OPERATIONS</span></div>
   <p class="msg" id="msg" role="status" aria-live="polite" hidden></p>
 
   <div id="home">
-    <h1>Route planen</h1>
-    <p class="sub">Womit möchtest du die Stopps hinzufügen?</p>
+    <div class="eyebrow">VICE CITY // SCHOOL SUPPORT NETWORK</div>
+    <h1>Mission<br><span>Route planen</span></h1>
+    <p class="sub">Wähle deinen nächsten Einsatz. Füge Schulen oder Geräte zu deiner Route hinzu.</p>
     <div class="cards">
-      <button type="button" class="opt" data-open="school"><span class="ico g"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#087A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span class="t"><b>Schule wählen</b><small>Aus der Liste aller Schulen</small><span class="badge g">Ohne Anmeldung</span></span><span aria-hidden="true">›</span></button>
-      <button type="button" class="opt" data-open="asset"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span class="t"><b>Asset Tag eingeben</b><small>Geräte im ganzen Bestand finden</small><span class="badge">🔒 Anmeldung nötig</span></span><span aria-hidden="true">›</span></button>
-      <button type="button" class="opt" data-open="incidents"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></span><span class="t"><b>Incidents übernehmen</b><small>Offene Tickets aus Jamf School</small><span class="badge">🔒 Anmeldung nötig</span></span><span aria-hidden="true">›</span></button>
+      <button type="button" class="opt" data-open="school"><span class="ico g"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#087A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span class="t"><b>Schule auswählen</b><small>Direkt aus dem Schulverzeichnis</small><span class="badge g">QUICK ACCESS · OHNE LOGIN</span></span><span aria-hidden="true">›</span></button>
+      <button type="button" class="opt" data-open="asset"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span class="t"><b>Asset Tag suchen</b><small>Gerät im gesamten Bestand lokalisieren</small><span class="badge">SECURE ACCESS · LOGIN</span></span><span aria-hidden="true">›</span></button>
+      <button type="button" class="opt" data-open="incidents"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></span><span class="t"><b>Incidents laden</b><small>Offene Support-Tickets aus Jamf School</small><span class="badge">JAMF CONNECT · LOGIN</span></span><span aria-hidden="true">›</span></button>
     </div>
-    <h2>Deine Route <span id="cnt" style="font-weight:400;font-size:13px;color:var(--cc-muted);float:right"></span></h2>
+    <h2>Aktuelle Mission <span id="cnt" style="font-weight:400;font-size:13px;color:var(--cc-muted);float:right"></span></h2>
     <div class="list" id="routeList"></div>
     <div class="tools" id="tools" hidden><button type="button" data-act="sort">Sortieren</button><button type="button" data-act="csv">CSV</button><button type="button" data-act="share">Teilen</button><button type="button" data-act="clear">Leeren</button></div>
   </div>
@@ -161,9 +163,9 @@ h2{margin:30px 0 11px;font-size:14px;font-weight:900;letter-spacing:.13em;text-t
 
 <div class="bar" id="bar"><div class="barin">
   <div id="legs" class="legs" hidden></div>
-  <div class="startline"><span>Start: <b id="startLbl"></b></span><button type="button" id="startBtn">Ändern</button></div>
+  <div class="startline"><span>STARTPUNKT: <b id="startLbl"></b></span><button type="button" id="startBtn">ÄNDERN</button></div>
   <div class="startedit" id="startEdit" hidden></div>
-  <div class="maps"><button type="button" class="m-a" data-act="apple">Apple Karten</button><button type="button" class="m-g" data-act="google">Google Maps</button></div>
+  <div class="maps"><button type="button" class="m-a" data-act="apple">APPLE NAVIGATION</button><button type="button" class="m-g" data-act="google">GOOGLE NAVIGATION</button></div>
 </div></div>
 </body>
 </html>
