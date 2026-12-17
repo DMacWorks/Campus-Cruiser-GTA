@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b18">
+  <title>Campus Cruiser</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="flows.css?v=20261217-b">
+  <style>
+    :root{color-scheme:light;--cc-bg:#F2F5F9;--cc-surface:#FFFFFF;--cc-surface2:#EAEEF4;--cc-border:#DCE3EC;--cc-text:#0F1E2E;--cc-muted:#566678;--cc-accent:#087A70;--cc-accent-ink:#FFFFFF;--cc-link:#1A4FB4;--cc-ok:#065F57;--cc-err:#B42318}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%}
+    body{background:var(--cc-bg);color:var(--cc-text);font:16px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button{font-family:inherit;cursor:pointer}
+    .app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) 20px 210px}
+    .brand{display:flex;align-items:center;gap:14px}.brand svg{flex:none}.name{font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.02em}.slogan{margin-top:4px;font-size:14px;color:var(--cc-muted);font-weight:500}
+    .logo{width:36px;height:36px;border-radius:10px;background:var(--cc-accent);display:grid;place-items:center}
+    h1{margin:20px 0 0;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+    .sub{margin:22px 0 0;font-size:17px;font-weight:600}
+    .msg{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--cc-surface2);font-size:14px}.msg.ok{color:var(--cc-ok)}.msg.error{color:var(--cc-err)}.incident-replay{display:block;width:100%;text-align:left;border:1.5px solid var(--cc-ok);background:#fff;color:var(--cc-ok);font:inherit;line-height:1.4;cursor:pointer;transition:background .15s ease,box-shadow .15s ease}.incident-replay:hover,.incident-replay:focus-visible{background:#F0FAF8;box-shadow:0 2px 8px #065F5722}.incident-replay:disabled{opacity:.7;cursor:progress}
+    .cards{display:grid;gap:12px;margin-top:22px}
+    .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:88px;padding:16px;text-align:left;background:var(--cc-surface);border:1px solid var(--cc-border);border-radius:16px;color:var(--cc-text)}
+    .ico{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#E3ECFB}.ico.g{background:#DDF3EE}
+    .opt .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.opt b{font-size:17px;font-weight:600}.opt small{font-size:13.5px;color:var(--cc-muted)}
+    .badge{align-self:flex-start;margin-top:3px;padding:2px 8px;border-radius:20px;background:var(--cc-surface2);color:#3F4D5E;font-size:12px;font-weight:600}.badge.g{background:#DDF3EE;color:#065F57}
+    h2{margin:26px 0 8px;font-size:17px}
+    .list{background:var(--cc-surface);border:1px solid var(--cc-border);border-radius:16px}
+    .stop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:11px 14px;border-bottom:1px solid #E6EBF2}.stop:last-child{border-bottom:0}.school-stop{position:relative;padding:8px 42px 8px 12px}.school-acts{position:absolute;top:6px;right:6px;z-index:1}.stop .school-acts{width:auto}.school-acts .school-remove{flex:none;width:24px;min-width:24px;max-width:24px;height:24px;padding:0;border-radius:50%;font-size:14px;line-height:1}
+    .return-stop{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#F0FAF8;color:#065F57;font-size:13px;font-weight:600}.return-stop>span:first-child{font-size:18px;line-height:1}
+    .stop.done{opacity:.55}.stop.done .nm{text-decoration:line-through}
+    .num{flex:none;width:28px;height:28px;border-radius:8px;background:var(--cc-text);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+    .txt{flex:1;min-width:0}.nm{display:block;font-size:15px;font-weight:600}.ad{display:block;font-size:12.5px;color:var(--cc-muted)}
+    .tag{flex:none;padding:2px 8px;border-radius:20px;background:#E3ECFB;color:#1A4FB4;font-size:12px;font-weight:600}.tag.g{background:#DDF3EE;color:#065F57}
+    .dev{display:block;font-size:12.5px;color:var(--cc-muted);margin-top:2px}
+    .stop-note{display:block;width:100%;margin-top:5px;color:var(--cc-muted);font-size:12px}.stop-note textarea{display:block;width:100%;min-height:36px;max-height:90px;resize:vertical;padding:7px 9px;border:1px solid var(--cc-border);border-radius:9px;background:#fff;color:var(--cc-text);font:inherit;font-size:13px}
+    .acts{display:flex;gap:6px;width:100%;justify-content:flex-end}.ic{flex:1;max-width:64px;height:40px;border:1px solid var(--cc-border);border-radius:10px;background:var(--cc-surface2);color:var(--cc-text);font-size:16px}.ic.rm{color:var(--cc-err)}
+    .empty{margin:0;padding:18px;text-align:center;color:var(--cc-muted)}
+    .tools{display:flex;gap:8px;margin-top:10px}.tools button{flex:1;min-height:44px;background:var(--cc-surface);border:1px solid var(--cc-border);border-radius:12px;color:var(--cc-text);font-weight:600;cursor:pointer;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease}.tools button:hover,.tools button:focus-visible{background:#E8F4F2;border-color:var(--cc-accent);box-shadow:0 3px 10px #1423321a;transform:translateY(-1px)}.tools button:active{transform:translateY(0)}
+    .bar{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--cc-border);padding:14px 20px calc(18px + env(safe-area-inset-bottom))}
+    .barin{max-width:560px;margin:0 auto}
+    .startline{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 10px 10px 12px;background:#E8F4F2;border:1.5px solid #B7DDD7;border-radius:14px}
+    .sico{flex:none;width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center}
+    .stxt{flex:1;min-width:0;display:flex;flex-direction:column}.stxt small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cc-accent)}.stxt b{font-size:16px;font-weight:700;color:var(--cc-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .startline button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--cc-accent);border-radius:12px;background:#fff;color:var(--cc-accent);font-size:15px;font-weight:700}
+    .startedit{display:grid;gap:8px;margin-bottom:10px}.startedit select{width:100%;min-height:46px;padding:0 12px;border:1.5px solid var(--cc-border);border-radius:12px;background:#fff;color:var(--cc-text);font:inherit}
+    .maps{display:flex;gap:10px}.maps button{flex:1;min-height:52px;border-radius:14px;font-size:15px;font-weight:700}
+    .m-a{border:0;background:#1F5FD6;color:#fff}.m-g{border:1.5px solid #1F5FD6;background:#fff;color:#1A4FB4}.maps button:disabled{opacity:.4}
+    .legs{display:grid;gap:8px;margin-bottom:10px}.legs a{display:block;text-align:center;padding:12px;border-radius:12px;background:#E3ECFB;color:#1A4FB4;font-weight:700;text-decoration:none}
+    .back{background:none;border:0;color:var(--cc-link);font-size:16px;min-height:44px;padding:0;margin-top:6px}
+    .panel{background:var(--cc-surface);border:1px solid var(--cc-border);border-radius:16px;padding:16px;margin-top:8px}
+    .chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}.chip{min-width:0;min-height:40px;padding:0 3px;border:1.5px solid var(--cc-border);border-radius:20px;background:#fff;color:var(--cc-text);font-size:14px;font-weight:600;white-space:nowrap}.chip[aria-pressed="true"]{background:var(--cc-accent);border-color:var(--cc-accent);color:#fff}
+    .slist{margin-top:10px;border:1px solid var(--cc-border);border-radius:14px;overflow:hidden;max-height:52vh;overflow-y:auto;background:#fff}.srow{border-bottom:1px solid #E6EBF2}.srow:last-child{border-bottom:0}.srow.is-selected{background:#F0FAF8}.cc-primary.is-added{background:#E0F2EE;color:#065F57;border-color:#A9D7D0}
+    .smain{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:8px 14px;background:none;border:0;text-align:left;color:var(--cc-text)}.smain .txt{flex:1;min-width:0}.smain .k{display:block;font-size:11.5px;font-weight:700;color:var(--cc-accent);text-transform:uppercase;letter-spacing:.05em}.hours{display:block;margin-top:3px;color:var(--cc-muted);font-size:11.5px;line-height:1.35;text-align:left}.select-mark{width:22px;height:22px;flex:none;border:2px solid #9AA9BA;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}.smain[aria-pressed="true"] .select-mark{border-color:var(--cc-accent);background:var(--cc-accent)}.smain[aria-pressed="true"] .nm{color:#065F57}
+    .schoice{display:flex;justify-content:flex-start;gap:7px;padding:0 14px 10px 46px}.schoice .cc-btn{flex:0 1 112px;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:34px;padding:0 8px;text-decoration:none;font-size:12.5px;cursor:pointer;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease}.schoice .cc-btn:not(:disabled):hover,.schoice .cc-btn:not(:disabled):focus-visible{background:#E8F4F2;border-color:var(--cc-accent);box-shadow:0 2px 7px #1423321a;transform:translateY(-1px)}.schoice .cc-btn:not(:disabled):active{transform:translateY(0)}.schoice .choice-icon{width:13px;height:13px}.schoice .cc-btn:disabled{opacity:.5;cursor:not-allowed}.school-selection{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px;border:1px solid #B7DDD7;border-radius:12px;background:#F0FAF8}.school-selection span{flex:1;font-size:14px;font-weight:600;color:#065F57}.school-selection button{flex:none;min-height:42px;padding:0 14px}.sempty{margin:0;padding:18px;text-align:center;color:var(--cc-muted)}
+    .sopts{display:grid;gap:8px}.sopt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 12px;text-align:left;background:#fff;border:1.5px solid var(--cc-border);border-radius:14px;color:var(--cc-text)}.sopt[aria-checked="true"]{border-color:var(--cc-accent);background:#F0FAF8}
+    .radio{flex:none;width:24px;height:24px;border-radius:12px;border:2px solid #9AA9BA;display:grid;place-items:center}.sopt[aria-checked="true"] .radio{border-color:var(--cc-accent);background:var(--cc-accent)}.sopt[aria-checked="true"] .radio::after{content:"";width:8px;height:8px;border-radius:4px;background:#fff}
+    .sopt b{display:block;font-size:15.5px}.sopt small{display:block;font-size:12.5px;color:var(--cc-muted)}
+    .panel select+label{margin-top:12px}.panel select{width:100%;min-height:48px;padding:0 12px;background:var(--cc-surface2);border:1.5px solid var(--cc-border);border-radius:12px;color:var(--cc-text);font:inherit}
+    .choice{display:flex;gap:8px;margin-top:12px}.choice .cc-btn{flex:1}
+    .panel input[type="password"]{width:min(100%,250px);min-height:44px}
+    .msg.loading{display:flex;align-items:center;gap:9px;color:var(--cc-muted)}.msg.loading::before{content:"";width:15px;height:15px;flex:none;border:2px solid #B7DDD7;border-top-color:var(--cc-accent);border-radius:50%;animation:cc-spin .75s linear infinite}@keyframes cc-spin{to{transform:rotate(360deg)}}
+    .screen-title{display:inline-flex;align-items:center;gap:10px}.screen-title-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;background:#E3ECFB;color:#1F5FD6}.screen-title-icon.school{background:#DDF3EE;color:#087A70}
+
+    #home{display:flex;flex-direction:column}#home .routeblock{order:1;display:none}#home .addhead{order:2;display:none}#home .cards{order:3}
+    #home.has-route .routeblock{display:block}#home.has-route .cards{order:0;margin-top:18px}
+    #home.has-route .cards{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:0}
+    #home.has-route .opt{flex-direction:column;justify-content:center;gap:6px;min-height:84px;padding:10px 6px;text-align:center}
+    #home.has-route .opt .t small,#home.has-route .opt .badge,#home.has-route .opt>span[aria-hidden]{display:none}
+    #home.has-route .opt .t{align-items:center}#home.has-route .opt b{font-size:13.5px;line-height:1.2}
+    #home.has-route .ico{width:36px;height:36px;border-radius:10px}#home.has-route .ico svg{width:20px;height:20px}
+    .routehead{margin:22px 0 8px;font-size:17px}.routehead #cnt{float:right;font-weight:400;font-size:13px;color:var(--cc-muted)}
+    .startrow{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:6px 6px 6px 10px;background:#E8F4F2;border:1px solid #B7DDD7;border-radius:12px}
+    .sflag{flex:none;width:30px;height:30px;border-radius:8px;background:#fff;display:grid;place-items:center}
+    .startrow .stxt{flex:1;min-width:0;display:flex;flex-direction:row;align-items:baseline;gap:8px}.startrow .stxt small{font-size:11px}.startrow .stxt b{font-size:14.5px;font-weight:600}
+    .startrow button{flex:none;min-height:40px;padding:0 12px;border:0;background:none;color:var(--cc-accent);font-size:14px;font-weight:700}
+    .startedit{margin:0 0 10px}
+    .bar{padding:10px 20px calc(12px + env(safe-area-inset-bottom))}.bar .maps button{min-height:50px}.app{padding-bottom:110px}
+    .srow{display:flex;align-items:center}.srow .smain{flex:1;min-width:0;min-height:64px}.sicons{display:flex;gap:6px;padding-right:10px}
+    .sact{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--cc-border);background:#fff;display:grid;place-items:center;color:var(--cc-accent);text-decoration:none}.sact svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .sact:hover,.sact:focus-visible{background:#E8F4F2;border-color:var(--cc-accent)}
+    .chips{display:flex!important;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 14px 6px 0;margin-right:-4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.chips::-webkit-scrollbar{display:none}
+    .chips .chip{flex:none;padding:0 16px;font-size:14.5px;scroll-snap-align:start}
+    [hidden]{display:none!important}
+  </style>
+  <link rel="stylesheet" href="theme-gta.css?v=20261217-b">
+  <script src="config.js"></script>
+  <script defer src="core.js?v=20261217-b"></script>
+  <script defer src="flows.js?v=20261217-b"></script>
+  <script defer src="index.js?v=20261217-b"></script>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><span class="logo" aria-hidden="true"><svg class="cc-emblem" viewBox="0 0 64 64" role="img" aria-label="Campus Cruiser emblem"><defs><linearGradient id="ccNeon" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#65F4F4"/><stop offset=".52" stop-color="#45B9F7"/><stop offset="1" stop-color="#FF4FA8"/></linearGradient></defs><path class="cc-frame" d="M32 3.8 59 53H5L32 3.8Z"/><path class="cc-skyline" d="M14 43V31h7v12m2 0V22h8v21m3 0V28h7v15m2 0V18h6v25m3 0V34h4v9"/><path class="cc-roof" d="M22 22h8m12-4h6"/><path class="cc-road" d="M20 49h24"/><circle class="cc-dot" cx="32" cy="13" r="2"/></svg></span><div><div class="name">Campus Cruiser</div><div class="slogan">Einfach planen. Clever fahren.</div></div></div>
+  <p class="msg" id="msg" role="status" aria-live="polite" hidden></p>
+
+  <div id="home">
+    <div class="routeblock">
+      <h2 class="routehead">Deine Route <span id="cnt"></span></h2>
+      <div class="startrow"><span class="sflag" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#087A70" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.500 4L17 12H5"/></svg></span><span class="stxt"><small>Start</small><b id="startLbl"></b></span><button type="button" id="startBtn" aria-expanded="false">Ändern</button></div>
+      <div class="startedit sopts" id="startEdit" role="radiogroup" aria-label="Startpunkt" hidden></div>
+      <div class="list" id="routeList"></div>
+      <div class="tools" id="tools" hidden><button type="button" data-act="sort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><span>Optimieren</span></button><button type="button" data-act="pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>PDF</span></button><button type="button" data-act="share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Teilen</span></button><button type="button" data-act="cal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Termin</span></button><button type="button" data-act="clear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Löschen</span></button></div>
+    </div>
+    <h2 class="addhead">Stopps hinzufügen</h2>
+<div class="cards">
+      <button type="button" class="opt" data-open="school"><span class="ico g"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#087A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span class="t"><b>Schule wählen</b><small>Aus der Liste aller Schulen</small><span class="badge g">Ohne Anmeldung</span></span><span aria-hidden="true">›</span></button>
+      <button type="button" class="opt" data-open="asset"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span class="t"><b>Bestand wählen</b><small>Geräte im ganzen Bestand finden</small><span class="badge">🔒 Anmeldung nötig</span></span><span aria-hidden="true">›</span></button>
+      <button type="button" class="opt" data-open="incidents"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></span><span class="t"><b>Vorfall wählen</b><small>Offene Tickets aus Jamf School</small><span class="badge">🔒 Anmeldung nötig</span></span><span aria-hidden="true">›</span></button>
+    </div>
+  </div>
+
+  <div id="panel" hidden>
+    <button type="button" class="back" id="back">← Zurück</button>
+    <h1 id="ptitle" style="font-size:24px;margin-top:4px"></h1>
+    <div class="panel" id="pSchool" hidden>
+      <div class="chips" id="chips" role="group" aria-label="Kommune"></div>
+      <input class="cc-input" id="schoolQ" type="search" placeholder="Schule suchen …" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Schule suchen" style="display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-top:8px;height:42px;min-height:42px;padding:0 12px;font-size:14px">
+      <div class="slist" id="slist"></div>
+      <div class="school-selection" id="schoolSelection" hidden><span id="selectionCount"></span><button type="button" class="cc-btn cc-primary" id="createRoute">Route erstellen</button></div>
+    </div>
+    <div class="panel" id="pAsset" hidden><div id="assetBox"></div></div>
+    <div class="panel" id="pInc" hidden><div id="incBox"></div></div>
+  </div>
+</div>
+
+<div class="bar" id="bar"><div class="barin">
+  <div id="legs" class="legs" hidden></div>
+  <div class="maps"><button type="button" class="m-a" data-act="apple">Apple Karten</button><button type="button" class="m-g" data-act="google">Google Maps</button></div>
+</div></div>
+</body>
+</html>
