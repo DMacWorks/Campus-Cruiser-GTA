@@ -60,3 +60,7 @@
 
 /* Meldungen als Hinweis am unteren Rand, immer sichtbar */
 .msg:not([hidden]){position:fixed;z-index:40;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:568px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+
+/* Notiz erst bei Bedarf */
+.note-add{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 10px;min-height:30px;border:1px dashed var(--cc-border);border-radius:999px;background:transparent;color:var(--cc-muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.note-add:hover,.note-add:focus-visible{color:var(--cc-accent);border-color:var(--cc-accent)}

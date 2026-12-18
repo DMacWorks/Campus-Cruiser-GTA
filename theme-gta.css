@@ -67,3 +67,5 @@ h2{font:800 18px/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:.16em;tex
 /* Werkzeugleiste */
 .tools>button{text-transform:uppercase;letter-spacing:0}
 .tools button svg{color:var(--cc-link)}
+
+.note-add{border-color:rgba(87,231,242,.35);color:var(--cc-link);text-transform:uppercase;letter-spacing:.06em;font-size:11px}

@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const CC = window.CC, esc = CC.esc, $ = id => document.getElementById(id);
-  const ui = { view: 'home', legs: null, startOpen: false };
+  const ui = { view: 'home', legs: null, startOpen: false, notes: new Set() };
   const title = (label, kind, svg) => `<span class="screen-title"><span class="screen-title-icon ${kind}" aria-hidden="true">${svg}</span><span>${label}</span></span>`;
   const TITLES = {
     school: title('Schule wählen', 'school', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>'),
@@ -78,7 +78,9 @@
       const controls = compactStop
         ? `<button type="button" class="ic rm school-remove" data-act="rm" data-i="${i}" aria-label="Aus Route entfernen">×</button>`
         : `<button type="button" class="ic" data-act="up" data-i="${i}" aria-label="Nach oben">↑</button><button type="button" class="ic" data-act="down" data-i="${i}" aria-label="Nach unten">↓</button><button type="button" class="ic" data-act="done" data-i="${i}" aria-label="Erledigt umschalten">${s.done ? '↶' : '✓'}</button><button type="button" class="ic rm" data-act="rm" data-i="${i}" aria-label="Entfernen">×</button>`;
-      const note = compactStop ? `<label class="stop-note"><textarea rows="1" maxlength="400" data-note="${i}" placeholder="${s.type === 'jamf' ? 'Notiz zum Standort' : 'Notiz zur Schule'}" aria-label="${s.type === 'jamf' ? 'Notiz zum Standort' : 'Notiz zur Schule'}">${esc(s.note || '')}</textarea></label>` : '';
+      const noteLabel = s.type === 'jamf' ? 'Notiz zum Standort' : 'Notiz zur Schule';
+      const noteOpen = (s.note && String(s.note).trim()) || ui.notes.has(s.id);
+      const note = !compactStop ? '' : noteOpen ? `<label class="stop-note"><textarea rows="1" maxlength="400" data-note="${i}" placeholder="${s.type === 'jamf' ? 'Notiz zum Standort' : 'Notiz zur Schule'}" aria-label="${s.type === 'jamf' ? 'Notiz zum Standort' : 'Notiz zur Schule'}">${esc(s.note || '')}</textarea></label>` : `<button type="button" class="note-add" data-act="note" data-i="${i}" aria-label="${noteLabel} hinzufügen"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Notiz</button>`;
       const incidentDevices = (s.devices || []).filter(d => Array.isArray(d.incidents) && d.incidents.length);
       const inventoryDevices = (s.devices || []).filter(d => !Array.isArray(d.incidents) || !d.incidents.length);
       const type = s.type === 'pickup'
@@ -117,6 +119,7 @@
     else if (a === 'sort') { const r = CC.sortRoute(); say(r.message, r.ok ? 'ok' : 'error'); }
     else if (a === 'pdf') { const r = CC.exportPdf(); say(r.message, r.ok ? 'ok' : 'error'); }
     else if (a === 'share') { const r = await CC.shareRoute(); say(r.message, r.ok ? 'ok' : 'error'); }
+    else if (a === 'note') { const st = CC.state.route[i]; if (st) { ui.notes.add(st.id); render(); const f = document.querySelector(`[data-note="${i}"]`); if (f) f.focus(); } }
     else if (a === 'cal') exportIcs();
     else if (a === 'clear') { CC.clearRoute(); say('Route gelöscht.', 'ok'); }
     else if (a === 'apple' || a === 'google') openMaps(a);
