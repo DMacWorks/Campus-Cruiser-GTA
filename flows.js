@@ -118,17 +118,35 @@
   function createIncidents(opts) {
     const el = opts.el, say = opts.say || (() => {}), id = ++uid;
     const st = { step: 'info', progress: '', result: null, err: '', busy: false, replaying: false, replayProgress: '' };
-    const stepsHtml = () => `<div class="cc-howto">
-      <div class="cc-step"><span class="cc-n">1</span><div class="cc-step-body"><b>Einmalig:</b> Lesezeichen in die Favoritenleiste ziehen
-        <div class="cc-actions"><a class="cc-btn cc-primary cc-bookmark" id="cc-bm-${id}" href="#" draggable="true" title="In die Favoritenleiste ziehen">Campus Cruiser · Vorfälle</a><button type="button" class="cc-btn" data-act="copy-bm">Adresse kopieren</button></div>
-        <details class="cc-more"><summary>Ziehen klappt nicht?</summary><p class="cc-hint" id="cc-bm-help-${id}">„Adresse kopieren“, ein normales Lesezeichen mit ⌘D anlegen und unter Lesezeichen → Lesezeichen bearbeiten die Adresse durch den kopierten Text ersetzen.</p></details></div></div>
-      <div class="cc-step"><span class="cc-n">2</span><div class="cc-step-body"><b>Jamf öffnen</b> und dort das Lesezeichen antippen
-        <div class="cc-actions"><button type="button" class="cc-btn" data-act="open-jamf">Jamf Vorfälle öffnen</button><button type="button" class="cc-link" data-act="change-jamf">Adresse ändern</button></div></div></div>
-      <div class="cc-step"><span class="cc-n">3</span><div class="cc-step-body">Danach anmelden. Alle offenen Vorfälle landen in der Route.${CC.isAuthed() ? ' <span class="cc-hint" style="display:inline">✓ Angemeldet.</span>' : ''}</div></div>
+    const getOrigin = () => { let o = ''; try { o = localStorage.getItem('cc-jamf-origin') || ''; } catch {} return o || 'https://neuss.itascloud.com'; };
+    const bmReady = () => { try { return localStorage.getItem('cc-bm-ready') === '1'; } catch { return false; } };
+    const setBmReady = v => { try { v ? localStorage.setItem('cc-bm-ready', '1') : localStorage.removeItem('cc-bm-ready'); } catch {} };
+    const ico = p => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+    const I_GRIP = ico('<path d="M5 9h14M5 15h14"/>'), I_BM = ico('<path d="M6 3h12v18l-6-4-6 4z"/>'), I_OPEN = ico('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'), I_COPY = ico('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>');
+    const hostOf = () => { try { return new URL(getOrigin()).hostname; } catch { return getOrigin(); } };
+    const okLine = () => CC.isAuthed() ? '<span class="cc-ok-pill">✓ Angemeldet</span>' : '';
+    const setupHtml = () => `<div class="cc-howto">
+      <div class="cc-step"><span class="cc-n">1</span><div class="cc-step-body"><b>Lesezeichen anlegen</b> <span class="cc-tag">einmalig</span>
+        <div class="cc-actions"><a class="cc-btn cc-primary cc-bookmark" id="cc-bm-${id}" href="#" draggable="true" title="In die Lesezeichenleiste ziehen">${I_BM}<span>Campus Cruiser · Vorfälle</span></a></div>
+        <p class="cc-hint" id="cc-bm-help-${id}">Ziehe diesen Button in die Lesezeichenleiste. Leiste einblenden: ⇧⌘B (Mac) · Strg+⇧+B (Windows).</p>
+        <details class="cc-more"><summary>Ziehen klappt nicht?</summary>
+          <p class="cc-hint">Kopiere die Adresse, lege mit ⌘D ein normales Lesezeichen an und ersetze dessen Adresse (Lesezeichen bearbeiten) durch den kopierten Text.</p>
+          <div class="cc-actions"><button type="button" class="cc-btn" data-act="copy-bm">${I_COPY}<span>Adresse kopieren</span></button></div></details></div></div>
+      <div class="cc-step"><span class="cc-n">2</span><div class="cc-step-body"><b>Jamf öffnen</b> und dort das Lesezeichen anklicken
+        <div class="cc-actions"><button type="button" class="cc-btn" data-act="open-jamf">${I_OPEN}<span>Jamf Vorfälle öffnen</span></button><button type="button" class="cc-link" data-act="change-jamf" title="Jamf-Adresse ändern">${esc(hostOf())} · ändern</button></div></div></div>
+      <div class="cc-step"><span class="cc-n">3</span><div class="cc-step-body">Die offenen Vorfälle landen hier in der Route. ${okLine()}
+        <div class="cc-actions"><button type="button" class="cc-link" data-act="bm-done">Lesezeichen ist schon angelegt</button></div></div></div>
     </div>`;
+    const readyHtml = () => `<div class="cc-howto cc-ready">
+      <p class="cc-ready-t">Klicke in Jamf auf das Lesezeichen <b>„Campus Cruiser · Vorfälle“</b>. Die offenen Vorfälle landen hier in der Route. ${okLine()}</p>
+      <div class="cc-actions"><button type="button" class="cc-btn cc-primary" data-act="open-jamf">${I_OPEN}<span>Jamf Vorfälle öffnen</span></button></div>
+      <div class="cc-actions cc-small"><button type="button" class="cc-link" data-act="change-jamf" title="Jamf-Adresse ändern">${esc(hostOf())} · ändern</button><button type="button" class="cc-link" data-act="bm-reset">Lesezeichen neu einrichten</button></div>
+    </div>`;
+    const stepsHtml = () => bmReady() ? readyHtml() : setupHtml();
 
     function render() {
       const authed = CC.isAuthed(), n = CC.pendingCount();
+      if (n || CC.lastIncidentMessage()) setBmReady(true);
       let h = '';
       if (st.replaying) h = `<p class="cc-note cc-prog" role="status">Vorfälle werden erneut hinzugefügt … ${esc(st.replayProgress)}</p>`;
       else if (st.step === 'importing' || (n && authed)) h = `<p class="cc-note cc-prog" role="status">${esc(st.progress || 'Vorfälle werden übernommen …')}</p>`;
@@ -170,11 +188,13 @@
     }
     el.addEventListener('click', e => {
       if (e.target.closest('[data-act=repeat-incidents]')) { replay(); return; }
+      if (e.target.closest('[data-act=bm-done]')) { setBmReady(true); render(); return; }
+      if (e.target.closest('[data-act=bm-reset]')) { setBmReady(false); render(); return; }
       if (e.target.closest('[data-act=copy-bm]')) {
         const help = el.querySelector('[id^=cc-bm-help-]');
         navigator.clipboard.writeText(bookmarkletHref()).then(
-          () => { if (help) help.textContent = 'Adresse kopiert. Lege jetzt ein normales Lesezeichen an (⌘D) und ersetze dessen Adresse unter Lesezeichen → Lesezeichen bearbeiten durch den kopierten Text.'; },
-          () => { if (help) help.textContent = 'Kopieren wurde von Safari blockiert. Ziehe stattdessen den Link in die Favoritenleiste.'; });
+          () => say('Adresse kopiert. Lege ein Lesezeichen an (⌘D) und füge sie dort als Adresse ein.', 'ok'),
+          () => say('Kopieren wurde blockiert. Ziehe stattdessen den Button in die Lesezeichenleiste.', 'error'));
         return;
       }
       if (e.target.closest('[data-act=open-jamf],[data-act=change-jamf]')) {
@@ -186,7 +206,7 @@
           if (!typed) return;
           try { const u = new URL(typed.trim()); if (u.protocol !== 'https:' || !/\.(jamfcloud|itascloud)\.com$/i.test(u.hostname)) throw 0; origin = u.origin; localStorage.setItem('cc-jamf-origin', origin); }
           catch { say('Bitte eine Adresse wie https://neuss.itascloud.com eingeben.', 'error'); return; }
-          return;
+          render(); return;
         }
         window.open(origin + '/incidents', 'cc-jamf');
         return;

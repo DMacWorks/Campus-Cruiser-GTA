@@ -64,3 +64,14 @@
 /* Notiz erst bei Bedarf */
 .note-add{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 10px;min-height:30px;border:1px dashed var(--cc-border);border-radius:999px;background:transparent;color:var(--cc-muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .note-add:hover,.note-add:focus-visible{color:var(--cc-accent);border-color:var(--cc-accent)}
+
+/* Vorfälle-Panel: einheitliche Schaltflächen */
+.cc-actions .cc-btn{gap:8px;min-height:44px}
+.cc-actions .cc-btn svg{flex:none}
+.cc-actions .cc-bookmark{cursor:grab}
+.cc-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--cc-surface2);color:var(--cc-muted);font-size:11.5px;font-weight:700;vertical-align:1px}
+.cc-step-body>.cc-hint{margin:8px 0 0}
+.cc-ok-pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--cc-surface2);color:var(--cc-ok,#087a70);font-size:12px;font-weight:700}
+.cc-ready{gap:10px}.cc-ready-t{margin:0;font-size:14.5px;line-height:1.45;color:var(--cc-muted)}.cc-ready-t b{color:var(--cc-text)}
+.cc-actions.cc-small{margin-top:0;gap:4px 14px}.cc-actions.cc-small .cc-link{min-height:32px;font-size:13px;padding:4px 0}
+.cc-actions .cc-link{padding-left:0;padding-right:0}
