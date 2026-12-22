@@ -127,20 +127,16 @@
     const okLine = () => CC.isAuthed() ? '<span class="cc-ok-pill">✓ Angemeldet</span>' : '';
     const setupHtml = () => `<div class="cc-howto">
       <div class="cc-step"><span class="cc-n">1</span><div class="cc-step-body"><b>Lesezeichen anlegen</b> <span class="cc-tag">einmalig</span>
-        <div class="cc-actions"><a class="cc-btn cc-primary cc-bookmark" id="cc-bm-${id}" href="#" draggable="true" title="In die Lesezeichenleiste ziehen">${I_BM}<span>Campus Cruiser · Vorfälle</span></a></div>
-        <p class="cc-hint" id="cc-bm-help-${id}">Ziehe diesen Button in die Lesezeichenleiste. Leiste einblenden: ⇧⌘B (Mac) · Strg+⇧+B (Windows).</p>
-        <details class="cc-more"><summary>Ziehen klappt nicht?</summary>
-          <p class="cc-hint">Kopiere die Adresse, lege mit ⌘D ein normales Lesezeichen an und ersetze dessen Adresse (Lesezeichen bearbeiten) durch den kopierten Text.</p>
-          <div class="cc-actions"><button type="button" class="cc-btn" data-act="copy-bm">${I_COPY}<span>Adresse kopieren</span></button></div></details></div></div>
-      <div class="cc-step"><span class="cc-n">2</span><div class="cc-step-body"><b>Jamf öffnen</b> und dort das Lesezeichen anklicken
-        <div class="cc-actions"><button type="button" class="cc-btn" data-act="open-jamf">${I_OPEN}<span>Jamf Vorfälle öffnen</span></button><button type="button" class="cc-link" data-act="change-jamf" title="Jamf-Adresse ändern">${esc(hostOf())} · ändern</button></div></div></div>
-      <div class="cc-step"><span class="cc-n">3</span><div class="cc-step-body">Die offenen Vorfälle landen hier in der Route. ${okLine()}
-        <div class="cc-actions"><button type="button" class="cc-link" data-act="bm-done">Lesezeichen ist schon angelegt</button></div></div></div>
+        <div class="cc-actions"><a class="cc-btn cc-primary cc-bookmark" id="cc-bm-${id}" href="#" draggable="true" title="In die Lesezeichenleiste ziehen">${I_BM}<span>Campus Cruiser · Vorfälle</span></a><button type="button" class="cc-btn" data-act="copy-bm" title="Adresse des Lesezeichens kopieren">${I_COPY}<span>Adresse kopieren</span></button></div>
+</div></div>
+      <div class="cc-step"><span class="cc-n">2</span><div class="cc-step-body"><b>Jamf öffnen</b>
+        <div class="cc-actions"><button type="button" class="cc-btn" data-act="open-jamf" title="In Jamf das Lesezeichen anklicken">${I_OPEN}<span>Jamf Vorfälle öffnen</span></button></div></div></div>
+      <div class="cc-step"><span class="cc-n">3</span><div class="cc-step-body">Die offenen Vorfälle landen hier in der Route. ${okLine()}</div></div>
     </div>`;
     const readyHtml = () => `<div class="cc-howto cc-ready">
       <p class="cc-ready-t">Klicke in Jamf auf das Lesezeichen <b>„Campus Cruiser · Vorfälle“</b>. Die offenen Vorfälle landen hier in der Route. ${okLine()}</p>
-      <div class="cc-actions"><button type="button" class="cc-btn cc-primary" data-act="open-jamf">${I_OPEN}<span>Jamf Vorfälle öffnen</span></button></div>
-      <div class="cc-actions cc-small"><button type="button" class="cc-link" data-act="change-jamf" title="Jamf-Adresse ändern">${esc(hostOf())} · ändern</button><button type="button" class="cc-link" data-act="bm-reset">Lesezeichen neu einrichten</button></div>
+      <div class="cc-actions"><button type="button" class="cc-btn cc-primary" data-act="open-jamf" title="In Jamf das Lesezeichen anklicken">${I_OPEN}<span>Jamf Vorfälle öffnen</span></button></div>
+      <div class="cc-actions cc-small"><button type="button" class="cc-link" data-act="bm-reset">Lesezeichen neu einrichten</button></div>
     </div>`;
     const stepsHtml = () => bmReady() ? readyHtml() : setupHtml();
 
@@ -211,7 +207,7 @@
         window.open(origin + '/incidents', 'cc-jamf');
         return;
       }
-      if (e.target.closest('.cc-bookmark')) { e.preventDefault(); if (el.querySelector('[id^=cc-bm-help-]')) el.querySelector('[id^=cc-bm-help-]').textContent = 'Nicht hier anklicken: Ziehe den Link in die Favoritenleiste und klicke ihn dann auf der Jamf-Vorfälle-Seite.'; return; }
+      if (e.target.closest('.cc-bookmark')) { e.preventDefault(); say('Nicht anklicken: Ziehe den Button in die Lesezeichenleiste.', 'info'); return; }
     });
     el.addEventListener('submit', e => {
       const f = e.target.closest('form'); if (!f) return; e.preventDefault();
